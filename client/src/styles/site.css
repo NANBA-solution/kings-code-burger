@@ -663,39 +663,81 @@ html {
   color: var(--kcb-white);
 }
 
-.kcb-hero__cta {
-  position: relative;
-  overflow: hidden;
-  display: inline-flex;
-  align-items: center;
+.kcb-hero__h1 {
+  margin: 0 0 1rem;
+  max-width: 28rem;
+  font-family: var(--font-body);
+  font-size: clamp(0.95rem, 2.2vw, 1.15rem);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.92);
+  opacity: 0;
+  animation: kcb-fade-in-up 0.9s var(--ease-out-expo) 0.55s forwards;
+}
+
+.kcb-hero__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
   justify-content: center;
   gap: 0.75rem;
-  padding: 1rem 2.5rem;
-  font-family: var(--font-display);
-  font-size: 1.25rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
+  margin: 0.85rem auto 0;
+  width: min(100%, 17.5rem);
+}
+
+.kcb-hero__cta {
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 3rem;
+  padding: 0 1.25rem;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  text-align: center;
   color: var(--kcb-white);
   background: var(--kcb-lime);
-  border: none;
+  border: 1.5px solid transparent;
   border-radius: 4px;
   cursor: pointer;
-  box-shadow: 0 4px 14px rgba(0, 96, 44, 0.45);
+  /* translateY アニメはボタン同士が重なって見えるので使わない */
   opacity: 0;
-  animation: kcb-fade-in-up 0.9s var(--ease-out-expo) 1.05s forwards;
+  animation: kcb-fade-in 0.55s ease 0.85s forwards;
   transition:
-    transform 0.3s var(--ease-bounce),
-    box-shadow 0.3s ease,
-    background 0.3s ease,
-    color 0.3s ease,
-    border-color 0.3s ease;
+    background 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s var(--ease-bounce);
+}
+
+.kcb-hero__cta-label {
+  display: block;
+  letter-spacing: 0.14em;
+  /* 末尾 letter-spacing を相殺して水平中央に */
+  padding-left: 0.14em;
+  text-transform: uppercase;
+  line-height: 1;
+  /* フォントの光学的な上下ずれを補正 */
+  transform: translateY(-0.06em);
+}
+
+.kcb-hero__actions .kcb-hero__cta:nth-child(2) {
+  animation-delay: 0.95s;
+}
+
+.kcb-hero__actions .kcb-hero__cta:nth-child(3) {
+  animation-delay: 1.05s;
 }
 
 .kcb-hero__cta--ghost {
-  background: transparent;
+  background: rgba(0, 0, 0, 0.28);
   color: var(--kcb-white);
-  border: 1.5px solid rgba(255, 255, 255, 0.7);
-  box-shadow: none;
+  border-color: rgba(255, 255, 255, 0.9);
 }
 
 .kcb-btn-primary::after,
@@ -706,22 +748,19 @@ html {
 .kcb-hero__cta:hover {
   transform: translateY(-2px);
   background: var(--kcb-lime-bright);
-  box-shadow: 0 8px 24px rgba(0, 96, 44, 0.35);
 }
 
 .kcb-hero__cta:active {
   transform: translateY(0);
-  box-shadow: 0 4px 14px rgba(0, 96, 44, 0.3);
 }
 
 .kcb-hero__cta--ghost:hover {
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.12);
   border-color: var(--kcb-white);
-  box-shadow: none;
 }
 
 .kcb-hero__cta--ghost:active {
-  box-shadow: none;
+  background: rgba(255, 255, 255, 0.08);
 }
 
 .kcb-hero__scroll-hint {

@@ -16,10 +16,15 @@ import { scrollToId } from "@/lib/scroll";
 import { SeoJsonLd } from "@/components/SeoJsonLd";
 import {
   SITE_DESCRIPTION,
+  SITE_DESCRIPTION_EN,
   SITE_FAQS,
+  SITE_INSTAGRAM,
   SITE_MAPS_DIR_URL,
   SITE_MAPS_SEARCH_URL,
+  SITE_OG_IMAGE,
   SITE_TITLE,
+  SITE_TITLE_EN,
+  SITE_UBER_EATS,
   type SiteFaqLang,
 } from "@/lib/site";
 
@@ -65,10 +70,44 @@ export default function Home() {
   const [navScrolled, setNavScrolled] = useState(false);
 
   useEffect(() => {
-    document.title = SITE_TITLE;
+    const title = language === "en" ? SITE_TITLE_EN : SITE_TITLE;
+    const description =
+      language === "en" ? SITE_DESCRIPTION_EN : SITE_DESCRIPTION;
+    const pageUrl =
+      language === "en"
+        ? "https://geezer-smash-burger.vercel.app/?lang=en"
+        : "https://geezer-smash-burger.vercel.app/";
+    document.title = title;
     document
       .querySelector('meta[name="description"]')
-      ?.setAttribute("content", SITE_DESCRIPTION);
+      ?.setAttribute("content", description);
+    document
+      .querySelector('meta[property="og:title"]')
+      ?.setAttribute("content", title);
+    document
+      .querySelector('meta[property="og:description"]')
+      ?.setAttribute("content", description);
+    document
+      .querySelector('meta[property="og:locale"]')
+      ?.setAttribute("content", language === "en" ? "en_US" : "ja_JP");
+    document
+      .querySelector('meta[property="og:url"]')
+      ?.setAttribute("content", pageUrl);
+    document
+      .querySelector('meta[property="og:image"]')
+      ?.setAttribute("content", SITE_OG_IMAGE);
+    document
+      .querySelector('meta[name="twitter:title"]')
+      ?.setAttribute("content", title);
+    document
+      .querySelector('meta[name="twitter:description"]')
+      ?.setAttribute("content", description);
+    document
+      .querySelector('meta[name="twitter:image"]')
+      ?.setAttribute("content", SITE_OG_IMAGE);
+    document
+      .querySelector('link[rel="canonical"]')
+      ?.setAttribute("href", pageUrl);
   }, [language]);
 
   useEffect(() => {
@@ -144,11 +183,6 @@ export default function Home() {
     return () => observer.disconnect();
   }, [language]);
 
-  const scrollToMenu = () => {
-    history.pushState(null, "", "/#menu");
-    scrollToId("menu", "smooth");
-  };
-
   useEffect(() => {
     const videos = instagramGridRef.current?.querySelectorAll("video");
     if (!videos?.length) return;
@@ -179,7 +213,7 @@ export default function Home() {
   };
 
   const socialLinks = {
-    instagram: "https://www.instagram.com/geezer.smash.burger?utm_source=qr",
+    instagram: SITE_INSTAGRAM,
     googleReviews: SITE_MAPS_SEARCH_URL,
     googleNavigation: SITE_MAPS_DIR_URL,
   };
@@ -308,25 +342,44 @@ export default function Home() {
             backgroundPosition: "center",
           }}
           role="img"
-          aria-label="geezer"
+          aria-label="Geezer Smash Burger — 大阪・心斎橋のスマッシュバーガー"
         />
 
         <div className="container kcb-hero__content">
           <p className="kcb-hero__kicker">{t("hero.kicker")}</p>
-          <h1 className="kcb-hero__title">
+          <p className="kcb-hero__title" aria-hidden="true">
             <span className="kcb-hero__line kcb-hero__line--1">{t("hero.title1")}</span>
             <span className="kcb-hero__line kcb-hero__line--2 text-primary accent-line inline-block">
               {t("hero.title2")}
             </span>
             <span className="kcb-hero__line kcb-hero__line--3">{t("hero.title3")}</span>
-          </h1>
+          </p>
+          <h1 className="kcb-hero__h1">{t("hero.h1")}</h1>
 
           <p className="kcb-hero__subtitle">{t("hero.subtitle")}</p>
           <p className="kcb-hero__tagline">{t("hero.tagline")}</p>
 
-          <button type="button" className="kcb-hero__cta" onClick={scrollToMenu}>
-            {t("hero.button")}
-          </button>
+          <div className="kcb-hero__actions">
+            <a
+              href={SITE_UBER_EATS}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="kcb-hero__cta"
+            >
+              <span className="kcb-hero__cta-label">{t("hero.uber")}</span>
+            </a>
+            <a href="#access" className="kcb-hero__cta kcb-hero__cta--ghost">
+              <span className="kcb-hero__cta-label">{t("hero.takeout")}</span>
+            </a>
+            <a
+              href={SITE_INSTAGRAM}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="kcb-hero__cta kcb-hero__cta--ghost"
+            >
+              <span className="kcb-hero__cta-label">{t("hero.instagram")}</span>
+            </a>
+          </div>
 
           <div className="kcb-hero__scroll-hint" aria-hidden="true">
             <span>{t("hero.scroll")}</span>
@@ -407,7 +460,7 @@ export default function Home() {
             <div className="kcb-section__header-mascot">
               <img
                 src={publicAsset("images/menu/geezer-menu.jpg")}
-                alt="geezer menu"
+                alt="Geezer Smash Burger メニュー — 心斎橋のスマッシュバーガー"
                 className="kcb-menu__mascot"
                 loading="lazy"
               />
@@ -426,7 +479,11 @@ export default function Home() {
               >
                 <MenuCardImages
                   item={item}
-                  alt={t(item.nameKey)}
+                  alt={
+                    language === "ja"
+                      ? `Geezer Smash Burger ${t(item.nameJaKey)} — 心斎橋のスマッシュバーガー`
+                      : `Geezer Smash Burger ${t(item.nameKey)} — smash burger in Shinsaibashi, Osaka`
+                  }
                   tag={
                     item.tagKey ? (
                       <span
@@ -583,7 +640,7 @@ export default function Home() {
             <div className="kcb-section__header-mascot">
               <img
                 src={publicAsset("images/delivery/geezer-delivery.jpg")}
-                alt="geezer delivery"
+                alt="Geezer Smash Burger デリバリー — Uber Eats / Rocket Now"
                 className="kcb-delivery__mascot"
                 loading="lazy"
               />
@@ -730,7 +787,11 @@ export default function Home() {
                   rel="noopener noreferrer"
                   className={`kcb-instagram-item kcb-reveal kcb-reveal-delay-${(i % 3) + 1} ${i === 2 || i === 5 ? "hidden md:block" : ""}`}
                 >
-                  <img src={item.src} alt={`Instagram ${i + 1}`} loading="lazy" />
+                  <img
+                    src={item.src}
+                    alt={`Geezer Smash Burger Instagram — 心斎橋スマッシュバーガー ${i + 1}`}
+                    loading="lazy"
+                  />
                   <div className="kcb-instagram-item__overlay">
                     <Heart className="w-8 h-8 text-white" />
                   </div>
@@ -796,7 +857,7 @@ export default function Home() {
             <div className="kcb-section__header-mascot">
               <img
                 src={publicAsset("images/access/geezer-access.jpg")}
-                alt="geezer access"
+                alt="Geezer Smash Burger アクセス — 大阪・心斎橋 三ッ寺会館1F"
                 className="kcb-access__mascot"
                 loading="lazy"
               />

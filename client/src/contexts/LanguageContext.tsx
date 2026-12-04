@@ -24,19 +24,23 @@ const translations = {
     'shop.title': 'SHOP',
     'shop.subtitle': '心斎橋・三ッ寺会館1F。カウンター席6席。外観・店内の雰囲気。',
     'shop.note': '※店内にトイレはありません。',
-    'shop.exterior': '外観・入口とテイクアウト小窓',
-    'shop.interior': '注文カウンターと店内',
-    'shop.seating': 'カウンター席（6席）',
-    'shop.counter': 'グリーンタイルのカウンター席',
+    'shop.exterior': 'Geezer Smash Burger 外観 — 心斎橋・三ッ寺会館1Fの入口とテイクアウト小窓',
+    'shop.interior': 'Geezer Smash Burger 店内 — 心斎橋の注文カウンター',
+    'shop.seating': 'Geezer Smash Burger カウンター席（6席）— 心斎橋',
+    'shop.counter': 'Geezer Smash Burger グリーンタイルのカウンター席 — 心斎橋',
     'float.label': 'クイックメニュー',
     'float.line': 'LINE',
     'float.instagram': 'IG',
     'hero.title1': 'SMASH',
     'hero.title2': 'BURGER',
     'hero.title3': '心斎橋',
+    'hero.h1': '大阪・心斎橋のスマッシュバーガー専門店',
     'hero.kicker': '100% AUSSIE BEEF',
     'hero.subtitle': '外はカリッ、中はジューシー。\n心斎橋で、本物のスマッシュを。',
     'hero.button': 'メニューを見る',
+    'hero.uber': 'Uber Eats',
+    'hero.takeout': 'テイクアウト',
+    'hero.instagram': 'Instagram',
     'hero.visit': '来店する',
     'hero.order': 'デリバリー',
     'hero.tagline': 'Good food. Fair price. No compromise',
@@ -66,10 +70,10 @@ const translations = {
     'philosophy.headline': 'すべてに、納得感を。',
     'philosophy.pillars': '美味しさ、価格、ボリューム、サービス、空間。',
     'philosophy.body': 'ひとつひとつに理由があり、食べ終わったあとに「ここを選んでよかった」と思ってもらえるバーガーショップを目指します。',
-    'philosophy.offer': '100%オージービーフを熱々の鉄板に押しつぶして焼くカリッと香ばしいスマッシュチーズバーガーや、本場スタイルのナッシュビルホットチキンを、ポテト＆ドリンク付きの納得のセット価格でご提供。深夜3時まで営業しており、心斎橋・アメ村でのディナーや飲み終わりの夜食・シメ、店頭小窓からのテイクアウト、デリバリーにも対応しています。',
+    'philosophy.offer': '100%オージービーフを熱々の鉄板に押しつぶして焼くカリッと香ばしいスマッシュチーズバーガーや、本場スタイルのナッシュビルホットチキンを、ポテト＆ドリンク付きの納得のセット価格でご提供。夜は22:00まで営業しており、心斎橋・アメ村でのディナーや軽食、店頭小窓からのテイクアウト、デリバリーにも対応しています。',
     'philosophy.closer': '大阪・心斎橋から、世界中のお客様へ。',
     'philosophy.value': 'Value you can feel good about.',
-    'philosophy.en_blurb': 'Authentic smash burger & cheeseburger spot on the 1st floor of Mitsutera Kaikan in Shinsaibashi (America-mura), Osaka. Open late until 3:00 AM—perfect for dine-in, takeout, or late night food in Osaka.',
+    'philosophy.en_blurb': 'Authentic smash burger & cheeseburger spot on the 1st floor of Mitsutera Kaikan in Shinsaibashi (America-mura), Osaka. Open until 10:00 PM—perfect for dine-in, takeout, or dinner in Osaka.',
     'philosophy.subtitle': 'シンプルだからこそ、美味い',
     'philosophy.beef': '100% AUSSIE BEEF',
     'philosophy.beef_desc': '100%オージービーフ。冷凍パティは使わず、毎日フレッシュに。',
@@ -117,8 +121,8 @@ const translations = {
     'access.phone': 'PHONE',
     'access.phone_value': '080-1520-0694',
     'access.hours': 'HOURS',
-    'access.hours_weekday': '月〜金：17:00 - 翌3:00',
-    'access.hours_weekend': '土日祝：12:00 - 15:00 / 17:00 - 翌3:00',
+    'access.hours_weekday': '月〜金：17:00 - 22:00',
+    'access.hours_weekend': '土日祝：12:00 - 15:00 / 17:00 - 22:00',
     'access.map': '地図を開く',
     'access.navigation': '今すぐ行く',
     'access.instagram': 'Instagramを見る',
@@ -196,19 +200,23 @@ const translations = {
     'shop.title': 'SHOP',
     'shop.subtitle': 'Shinsaibashi · Mitsutera Kaikan 1F — 6 counter seats. Exterior & interior.',
     'shop.note': '*No restroom inside the shop.',
-    'shop.exterior': 'Exterior — entrance & takeout window',
-    'shop.interior': 'Order counter & interior',
-    'shop.seating': 'Counter seating (6 seats)',
-    'shop.counter': 'Green-tile counter seats',
+    'shop.exterior': 'Geezer Smash Burger exterior — entrance & takeout window, Mitsutera Kaikan 1F Shinsaibashi',
+    'shop.interior': 'Geezer Smash Burger interior — order counter in Shinsaibashi',
+    'shop.seating': 'Geezer Smash Burger counter seating (6 seats) — Shinsaibashi',
+    'shop.counter': 'Geezer Smash Burger green-tile counter seats — Shinsaibashi',
     'float.label': 'Quick menu',
     'float.line': 'LINE',
     'float.instagram': 'IG',
     'hero.title1': 'SMASH',
     'hero.title2': 'BURGER',
     'hero.title3': 'SHINSAIBASHI',
+    'hero.h1': 'Smash Burger Specialist in Shinsaibashi, Osaka',
     'hero.kicker': '100% AUSSIE BEEF',
     'hero.subtitle': 'Crispy outside. Juicy inside.\nThe real smash — in Shinsaibashi.',
     'hero.button': 'View the menu',
+    'hero.uber': 'Uber Eats',
+    'hero.takeout': 'Takeout',
+    'hero.instagram': 'Instagram',
     'hero.visit': 'Visit us',
     'hero.order': 'Delivery',
     'hero.tagline': 'Good food. Fair price. No compromise',
@@ -238,10 +246,10 @@ const translations = {
     'philosophy.headline': 'Conviction in everything.',
     'philosophy.pillars': 'Flavor, price, volume, service, space.',
     'philosophy.body': 'Every choice has a reason. We want you to leave thinking, “I’m glad I picked this place.”',
-    'philosophy.offer': 'Crispy, fragrant smash cheeseburgers made by pressing 100% Aussie beef on a blazing griddle, plus authentic Nashville hot chicken — served as fair-priced sets with fries and a drink. Open until 3:00 AM for Shinsaibashi / America-mura dinners, late-night bites after drinks, walk-up takeout from our street window, and delivery.',
+    'philosophy.offer': 'Crispy, fragrant smash cheeseburgers made by pressing 100% Aussie beef on a blazing griddle, plus authentic Nashville hot chicken — served as fair-priced sets with fries and a drink. Open until 10:00 PM for Shinsaibashi / America-mura dinners, walk-up takeout from our street window, and delivery.',
     'philosophy.closer': 'From Shinsaibashi, Osaka — to guests around the world.',
     'philosophy.value': 'Value you can feel good about.',
-    'philosophy.en_blurb': 'Authentic smash burger & cheeseburger spot on the 1st floor of Mitsutera Kaikan in Shinsaibashi (America-mura), Osaka. Open late until 3:00 AM—perfect for dine-in, takeout, or late night food in Osaka.',
+    'philosophy.en_blurb': 'Authentic smash burger & cheeseburger spot on the 1st floor of Mitsutera Kaikan in Shinsaibashi (America-mura), Osaka. Open until 10:00 PM—perfect for dine-in, takeout, or dinner in Osaka.',
     'philosophy.subtitle': 'Simple — that\'s why it tastes so good',
     'philosophy.beef': '100% AUSSIE BEEF',
     'philosophy.beef_desc': '100% Aussie beef. Never frozen. Fresh every day.',
@@ -289,8 +297,8 @@ const translations = {
     'access.phone': 'PHONE',
     'access.phone_value': '080-1520-0694',
     'access.hours': 'HOURS',
-    'access.hours_weekday': 'Mon–Fri: 5:00 PM – 3:00 AM',
-    'access.hours_weekend': 'Sat, Sun & Holidays: 12:00 PM – 3:00 PM / 5:00 PM – 3:00 AM',
+    'access.hours_weekday': 'Mon–Fri: 5:00 PM – 10:00 PM',
+    'access.hours_weekend': 'Sat, Sun & Holidays: 12:00 PM – 3:00 PM / 5:00 PM – 10:00 PM',
     'access.map': 'Open map',
     'access.navigation': 'Go now',
     'access.instagram': 'See Instagram',
@@ -357,12 +365,44 @@ const translations = {
   },
 };
 
+function readLangFromUrl(): Language {
+  if (typeof window === 'undefined') return 'ja';
+  const param = new URLSearchParams(window.location.search).get('lang');
+  return param === 'en' ? 'en' : 'ja';
+}
+
+function syncLangToUrl(lang: Language) {
+  if (typeof window === 'undefined') return;
+  const url = new URL(window.location.href);
+  if (lang === 'en') {
+    url.searchParams.set('lang', 'en');
+  } else {
+    url.searchParams.delete('lang');
+  }
+  const next = `${url.pathname}${url.search}${url.hash}`;
+  const current = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+  if (next !== current) {
+    window.history.replaceState({}, '', next);
+  }
+}
+
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [language, setLanguage] = useState<Language>('ja');
+  const [language, setLanguageState] = useState<Language>(readLangFromUrl);
+
+  const setLanguage = (lang: Language) => {
+    setLanguageState(lang);
+    syncLangToUrl(lang);
+  };
 
   useEffect(() => {
     document.documentElement.lang = language;
   }, [language]);
+
+  useEffect(() => {
+    const onPopState = () => setLanguageState(readLangFromUrl());
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
 
   const t = (key: string): string => {
     return translations[language][key as keyof typeof translations['ja']] || key;

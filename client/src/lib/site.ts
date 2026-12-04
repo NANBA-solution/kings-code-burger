@@ -28,13 +28,24 @@ export const SITE_MAPS_SEARCH_URL = `https://www.google.com/maps/search/?api=1&q
 export const SITE_MAPS_DIR_URL = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(SITE_ADDRESS.mapsQuery)}`;
 
 export const SITE_TITLE =
-  "Geezer Smash Burger | 大阪・心斎橋のスマッシュバーガー専門店（深夜3時まで営業） / Shinsaibashi Osaka";
+  "Geezer Smash Burger｜大阪・心斎橋のスマッシュバーガー";
+
+export const SITE_TITLE_EN =
+  "Geezer Smash Burger | Smash Burgers in Shinsaibashi, Osaka";
 
 export const SITE_DESCRIPTION =
-  "大阪・心斎橋（三ッ寺会館1F）のスマッシュバーガー専門店。すべてに、納得感を。100%オージービーフのバーガー＆ホットチキンをセット価格でご提供。深夜3時まで営業・テイクアウト可。Smash burger & late night food in Shinsaibashi, Osaka.";
+  "大阪・心斎橋のGeezer Smash Burger。香ばしく焼き上げたスマッシュバーガーとこだわりのチキンを、納得できる価格とボリュームで。店内飲食・テイクアウト・デリバリーに対応。";
 
-export const QR_META_DESCRIPTION =
-  "大阪・心斎橋（三ッ寺会館1F）のスマッシュバーガー専門店「geezer」。100%オージービーフ使用。深夜3時まで営業・テイクアウト・デリバリー対応。";
+export const SITE_DESCRIPTION_EN =
+  "Discover Geezer Smash Burger in Shinsaibashi, Osaka. Enjoy juicy smash burgers and Nashville hot chicken, freshly prepared with great taste, generous portions and fair prices.";
+
+export const SITE_OG_IMAGE = `${SITE_URL}/images/og-share.jpg`;
+
+export const QR_META_DESCRIPTION = SITE_DESCRIPTION;
+export const QR_META_DESCRIPTION_EN = SITE_DESCRIPTION_EN;
+
+export const SITE_UBER_EATS =
+  "https://www.ubereats.com/jp/search?q=Geezer%20Smash%20Burger";
 
 /** Visible FAQ + FAQPage JSON-LD — short, answer-first facts for AIO / local search */
 export const SITE_FAQS = {
@@ -47,7 +58,7 @@ export const SITE_FAQS = {
     {
       question: "営業時間は何時までですか？",
       answer:
-        "月〜金は17:00〜翌3:00。土日祝は12:00〜15:00と17:00〜翌3:00です。深夜3時まで営業しています。",
+        "月〜金は17:00〜22:00。土日祝は12:00〜15:00と17:00〜22:00です。夜は22:00まで営業しています。",
     },
     {
       question: "メニューはセットですか？何が付きますか？",
@@ -79,7 +90,7 @@ export const SITE_FAQS = {
     {
       question: "What are your opening hours?",
       answer:
-        "Mon–Fri: 5:00 PM – 3:00 AM. Sat, Sun & holidays: 12:00 PM – 3:00 PM and 5:00 PM – 3:00 AM. Open late until 3:00 AM.",
+        "Mon–Fri: 5:00 PM – 10:00 PM. Sat, Sun & holidays: 12:00 PM – 3:00 PM and 5:00 PM – 10:00 PM. Open until 10:00 PM.",
     },
     {
       question: "Is the menu sold as a set? What’s included?",
@@ -109,7 +120,7 @@ export type SiteFaqLang = keyof typeof SITE_FAQS;
 export function restaurantJsonLd() {
   return {
     "@context": "https://schema.org",
-    "@type": "Restaurant",
+    "@type": ["Restaurant", "LocalBusiness"],
     "@id": `${SITE_URL}/#restaurant`,
     name: SITE_NAME,
     alternateName: [SITE_NAME_ALT, "ギーザー", "Geezer"],
@@ -117,13 +128,14 @@ export function restaurantJsonLd() {
     url: SITE_URL,
     telephone: SITE_PHONE_E164,
     image: [
+      SITE_OG_IMAGE,
       `${SITE_URL}/images/hero-original.webp`,
       `${SITE_URL}/images/shop/exterior.jpg`,
       `${SITE_URL}/images/shop/interior.jpg`,
       `${SITE_URL}/images/geezer-logo.png`,
     ],
     logo: `${SITE_URL}/images/geezer-logo.png`,
-    servesCuisine: ["Burger", "Smash Burger", "American", "Chicken"],
+    servesCuisine: ["Hamburger", "Smash Burger", "American", "Chicken"],
     priceRange: "¥¥",
     currenciesAccepted: "JPY",
     paymentAccepted: "Cash, Credit Card, Electronic Money",
@@ -142,12 +154,17 @@ export function restaurantJsonLd() {
     },
     hasMap: SITE_MAPS_SEARCH_URL,
     sameAs: [SITE_INSTAGRAM],
+    openingHours: [
+      "Mo-Fr 17:00-22:00",
+      "Sa-Su 12:00-15:00",
+      "Sa-Su 17:00-22:00",
+    ],
     openingHoursSpecification: [
       {
         "@type": "OpeningHoursSpecification",
         dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
         opens: "17:00",
-        closes: "03:00",
+        closes: "22:00",
       },
       {
         "@type": "OpeningHoursSpecification",
@@ -159,14 +176,36 @@ export function restaurantJsonLd() {
         "@type": "OpeningHoursSpecification",
         dayOfWeek: ["Saturday", "Sunday"],
         opens: "17:00",
-        closes: "03:00",
+        closes: "22:00",
       },
     ],
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: "4.7",
+      reviewCount: "83",
+      bestRating: "5",
+      worstRating: "1",
+    },
     areaServed: {
       "@type": "City",
       name: "Osaka",
     },
     menu: `${SITE_URL}/#menu`,
+    acceptsReservations: false,
+    potentialAction: [
+      {
+        "@type": "OrderAction",
+        target: {
+          "@type": "EntryPoint",
+          urlTemplate: SITE_UBER_EATS,
+          actionPlatform: [
+            "http://schema.org/DesktopWebPlatform",
+            "http://schema.org/MobileWebPlatform",
+          ],
+        },
+        deliveryMethod: ["http://purl.org/goodrelations/v1#DeliveryModeOwnFleet"],
+      },
+    ],
   };
 }
 

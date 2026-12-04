@@ -5,7 +5,7 @@ import { burgerDetailUrl } from "@/data/burgers";
 import { QrCode } from "@/components/QrCode";
 import { LanguageToggle } from "@/components/LanguageToggle";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { QR_META_DESCRIPTION } from "@/lib/site";
+import { QR_META_DESCRIPTION, QR_META_DESCRIPTION_EN } from "@/lib/site";
 
 type Props = {
   burger: BurgerItem;
@@ -17,10 +17,14 @@ export function BurgerQrPage({ burger }: Props) {
   const url = burgerDetailUrl(burger.slug);
 
   useEffect(() => {
+    document.title = `${t(burger.nameKey)} QR | geezer`;
     document
       .querySelector('meta[name="description"]')
-      ?.setAttribute("content", QR_META_DESCRIPTION);
-  }, []);
+      ?.setAttribute(
+        "content",
+        language === "en" ? QR_META_DESCRIPTION_EN : QR_META_DESCRIPTION
+      );
+  }, [burger.nameKey, language, t]);
 
   return (
     <div className="burger-qr-print">
