@@ -58,7 +58,7 @@ export const SITE_FAQS = {
     {
       question: "営業時間は何時までですか？",
       answer:
-        "月〜金は17:00〜22:00。土日祝は12:00〜15:00と17:00〜22:00です。夜は22:00まで営業しています。",
+        "全日12:00〜15:00と17:00〜22:00です。ランチ・ディナーともに営業しています。",
     },
     {
       question: "メニューはセットですか？何が付きますか？",
@@ -90,7 +90,7 @@ export const SITE_FAQS = {
     {
       question: "What are your opening hours?",
       answer:
-        "Mon–Fri: 5:00 PM – 10:00 PM. Sat, Sun & holidays: 12:00 PM – 3:00 PM and 5:00 PM – 10:00 PM. Open until 10:00 PM.",
+        "Open daily 12:00 PM – 3:00 PM and 5:00 PM – 10:00 PM for lunch and dinner.",
     },
     {
       question: "Is the menu sold as a set? What’s included?",
@@ -155,26 +155,35 @@ export function restaurantJsonLd() {
     hasMap: SITE_MAPS_SEARCH_URL,
     sameAs: [SITE_INSTAGRAM],
     openingHours: [
-      "Mo-Fr 17:00-22:00",
-      "Sa-Su 12:00-15:00",
-      "Sa-Su 17:00-22:00",
+      "Mo-Su 12:00-15:00",
+      "Mo-Su 17:00-22:00",
     ],
     openingHoursSpecification: [
       {
         "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-        opens: "17:00",
-        closes: "22:00",
-      },
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Saturday", "Sunday"],
+        dayOfWeek: [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday",
+        ],
         opens: "12:00",
         closes: "15:00",
       },
       {
         "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Saturday", "Sunday"],
+        dayOfWeek: [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday",
+        ],
         opens: "17:00",
         closes: "22:00",
       },
