@@ -34,10 +34,10 @@ export const SITE_TITLE_EN =
   "Geezer Smash Burger | Smash Burgers in Shinsaibashi, Osaka";
 
 export const SITE_DESCRIPTION =
-  "大阪・心斎橋のGeezer Smash Burger。香ばしく焼き上げたスマッシュバーガーとこだわりのチキンを、納得できる価格とボリュームで。店内飲食・テイクアウト・デリバリーに対応。";
+  "大阪・心斎橋のGeezer Smash Burger。香ばしく焼き上げたスマッシュバーガーとこだわりのチキンを、納得できる価格とボリュームで。全日14:00–22:00営業。店内飲食・テイクアウト・デリバリーに対応。";
 
 export const SITE_DESCRIPTION_EN =
-  "Discover Geezer Smash Burger in Shinsaibashi, Osaka. Enjoy juicy smash burgers and Nashville hot chicken, freshly prepared with great taste, generous portions and fair prices.";
+  "Discover Geezer Smash Burger in Shinsaibashi, Osaka. Enjoy juicy smash burgers and Nashville hot chicken, freshly prepared with great taste, generous portions and fair prices. Open daily 14:00–22:00.";
 
 export const SITE_OG_IMAGE = `${SITE_URL}/images/og-share.jpg`;
 
@@ -58,7 +58,7 @@ export const SITE_FAQS = {
     {
       question: "営業時間は何時までですか？",
       answer:
-        "全日12:00〜15:00と17:00〜22:00です。ランチ・ディナーともに営業しています。",
+        "全日14:00〜22:00の通し営業です。",
     },
     {
       question: "メニューはセットですか？何が付きますか？",
@@ -90,7 +90,7 @@ export const SITE_FAQS = {
     {
       question: "What are your opening hours?",
       answer:
-        "Open daily 12:00 PM – 3:00 PM and 5:00 PM – 10:00 PM for lunch and dinner.",
+        "Open daily 2:00 PM – 10:00 PM, straight through with no afternoon break.",
     },
     {
       question: "Is the menu sold as a set? What’s included?",
@@ -154,10 +154,7 @@ export function restaurantJsonLd() {
     },
     hasMap: SITE_MAPS_SEARCH_URL,
     sameAs: [SITE_INSTAGRAM],
-    openingHours: [
-      "Mo-Su 12:00-15:00",
-      "Mo-Su 17:00-22:00",
-    ],
+    openingHours: ["Mo-Su 14:00-22:00"],
     openingHoursSpecification: [
       {
         "@type": "OpeningHoursSpecification",
@@ -170,21 +167,7 @@ export function restaurantJsonLd() {
           "Saturday",
           "Sunday",
         ],
-        opens: "12:00",
-        closes: "15:00",
-      },
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: [
-          "Monday",
-          "Tuesday",
-          "Wednesday",
-          "Thursday",
-          "Friday",
-          "Saturday",
-          "Sunday",
-        ],
-        opens: "17:00",
+        opens: "14:00",
         closes: "22:00",
       },
     ],
