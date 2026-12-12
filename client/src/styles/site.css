@@ -1485,6 +1485,30 @@ html {
   opacity: 0.75;
 }
 
+.kcb-shop__video {
+  width: min(100%, 18rem);
+  margin: 0 auto 1.1rem;
+}
+
+.kcb-shop__video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  background: #111;
+  border: 1px solid var(--kcb-lime-soft);
+}
+
+.kcb-shop__video figcaption {
+  margin-top: 0.4rem;
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--kcb-lime-dark);
+}
+
 .kcb-shop {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

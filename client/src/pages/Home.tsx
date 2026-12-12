@@ -67,6 +67,7 @@ const MARQUEE_ITEMS = [
 export default function Home() {
   const { language, t } = useLanguage();
   const instagramGridRef = useRef<HTMLDivElement>(null);
+  const shopVideoRef = useRef<HTMLVideoElement>(null);
   const [navScrolled, setNavScrolled] = useState(false);
 
   useEffect(() => {
@@ -203,6 +204,27 @@ export default function Home() {
 
     videos.forEach((video) => observer.observe(video));
     return () => videos.forEach((video) => observer.unobserve(video));
+  }, []);
+
+  useEffect(() => {
+    const video = shopVideoRef.current;
+    if (!video) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            video.play().catch(() => {});
+          } else {
+            video.pause();
+          }
+        });
+      },
+      { threshold: 0.45 }
+    );
+    observer.observe(video);
+    return () => observer.disconnect();
   }, []);
 
   const menuItems = BURGERS;
@@ -824,6 +846,21 @@ export default function Home() {
             <p className="kcb-shop__note">{t("shop.note")}</p>
             <div className="kcb-section__divider" />
           </header>
+
+          <figure className="kcb-shop__video kcb-reveal">
+            <video
+              ref={shopVideoRef}
+              src={publicAsset("videos/shop-directions.mp4")}
+              poster={publicAsset("images/shop/directions-poster.jpg")}
+              muted
+              playsInline
+              loop
+              controls
+              preload="metadata"
+              aria-label={t("shop.directions_alt")}
+            />
+            <figcaption>{t("shop.directions")}</figcaption>
+          </figure>
 
           <div className="kcb-shop">
             {(
