@@ -67,8 +67,7 @@ export const SITE_FAQS = {
     },
     {
       question: "オーダーのやり方は？",
-      answer:
-        "カウンターで先にご注文・お会計いただき、番号札をお渡しします。その後、席へご案内します。満席の場合は番号順にご案内します。テイクアウトも同様の流れです。",
+      answer: "カウンターでご注文いただき、席へご案内します。",
     },
     {
       question: "テイクアウトやデリバリーはできますか？",
@@ -99,8 +98,7 @@ export const SITE_FAQS = {
     },
     {
       question: "How do I order?",
-      answer:
-        "Order and pay at the counter first, then receive a number ticket. We’ll seat you next. If we’re full, seating is in ticket-number order. Takeout follows the same flow.",
+      answer: "Order at the counter, and we’ll show you to your seat.",
     },
     {
       question: "Do you offer takeout and delivery?",
