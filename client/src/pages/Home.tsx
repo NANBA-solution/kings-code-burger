@@ -24,6 +24,7 @@ import {
   SITE_OG_IMAGE,
   SITE_TITLE,
   SITE_TITLE_EN,
+  SITE_ROCKET_NOW,
   SITE_UBER_EATS,
   type SiteFaqLang,
 } from "@/lib/site";
@@ -231,7 +232,7 @@ export default function Home() {
 
   const deliveryLinks = {
     uberEats: "https://www.ubereats.com/jp/search?q=Geezer%20Smash%20Burger",
-    rocketNow: "https://apps.apple.com/jp/app/rocket-now-%E5%87%BA%E5%89%8D-%E3%83%95%E3%83%BC%E3%83%89%E3%83%87%E3%83%AA%E3%83%90%E3%83%AA%E3%83%BC/id6739188587",
+    rocketNow: SITE_ROCKET_NOW,
   };
 
   const socialLinks = {

@@ -46,6 +46,8 @@ export const QR_META_DESCRIPTION_EN = SITE_DESCRIPTION_EN;
 
 export const SITE_UBER_EATS =
   "https://www.ubereats.com/jp/search?q=Geezer%20Smash%20Burger";
+export const SITE_ROCKET_NOW =
+  "https://customer-web.rocketnow.co.jp/share?storeId=149068&dishId&key=3f943448-7975-4d13-8134-77641127e11a";
 
 /** Visible FAQ + FAQPage JSON-LD — short, answer-first facts for AIO / local search */
 export const SITE_FAQS = {
