@@ -231,7 +231,7 @@ export default function Home() {
   const menuItems = BURGERS;
 
   const deliveryLinks = {
-    uberEats: "https://www.ubereats.com/jp/search?q=Geezer%20Smash%20Burger",
+    uberEats: SITE_UBER_EATS,
     rocketNow: SITE_ROCKET_NOW,
   };
 

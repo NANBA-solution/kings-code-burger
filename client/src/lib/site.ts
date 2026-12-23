@@ -45,7 +45,7 @@ export const QR_META_DESCRIPTION = SITE_DESCRIPTION;
 export const QR_META_DESCRIPTION_EN = SITE_DESCRIPTION_EN;
 
 export const SITE_UBER_EATS =
-  "https://www.ubereats.com/jp/search?q=Geezer%20Smash%20Burger";
+  "https://www.ubereats.com/store/geezer-smash-burger/evO0STGLQs-UAOX87CdwZg";
 export const SITE_ROCKET_NOW =
   "https://customer-web.rocketnow.co.jp/share?storeId=149068&dishId&key=3f943448-7975-4d13-8134-77641127e11a";
 
